@@ -65,7 +65,7 @@ Then build and import the container.
 ```bash
 cd $SCRATCH/container-image/instruct-retro
 podman build -t instruct-retro:v1.0 .
-enroot import -x mount -o nanotron-v1.0.sqsh podman://instruct-retro:v1.0
+enroot import -x mount -o instruct-retro-v1.0.sqsh podman://instruct-retro:v1.0
 ```
 
 Now exit the interactive session by running exit.
