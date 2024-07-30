@@ -175,8 +175,10 @@ After that follow the original instruction as below and use the partially the sa
 >- The launching args will be saved in your `<retro-workdir>/args.json` for the following steps. 
 >- The retrieval chunk database will be saved in your `<retro-workdir>/db/` with your dataset information in `<retro-workdir>/db/indexed_dataset_infos.json`.   
 
+
 Most important parameters to set in the `preprocess_data.sh` file:
-```
+
+``` sh
 REPO_DIR="/users/[USERNAME]/workspace/Megatron-LM"
 RETRO_WORKDIR="/users/[USERNAME]/workspace/Megatron-LM/data/retro-workdir"
 
@@ -189,5 +191,4 @@ GPT_VOCAB="/users/[USERNAME]/workspace/Megatron-LM/data/models/megatron_lm_345m_
 GPT_MERGE="/users/[USERNAME]/workspace/Megatron-LM/data/models/megatron_lm_345m_v0.0/gpt2-merges.txt"
 
 GPT_TOKENIZER_MODEL="/users/[USERNAME]/workspace/Megatron-LM/data/models/retro-8b-instruct-4k_1.0/mt_nlg_plus_multilingual_ja_zh_the_stack_frac_015_256k.model"
-
 ```
