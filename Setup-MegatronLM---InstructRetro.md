@@ -137,7 +137,7 @@ This should create the two files `Megatron-LM/data/enwiki-latest-single-file/my-
 
 ### Step 2: Build retrieval chunk database
 In the [build_db.md](https://github.com/coree/Megatron-LM/blob/inst_retro/tools/retro/build_db.md#step-1-prepare-your-retrieval-text-corpus) is not mentioned that you need for this step the args.json file and where to find the GPT Tokenizer Model.
- - **args.json** a sample of `args.json` file is mentioned in the [Retro README Step 5](https://github.com/coree/Megatron-LM/tree/inst_retro/tools/retro#step-5-downstream-task-evaluation) and provided [here]  
+ - **args.json** a sample of `args.json` file is mentioned in the [Retro README Step 5](https://github.com/coree/Megatron-LM/tree/inst_retro/tools/retro#step-5-downstream-task-evaluation) and provided [here]. Save it in the `<retro-workdir>` folder.  
 - **GPT Tokenizer Model** in this sample `args.json` retro the parameter of the GPT Tokenizer Model has the name of model which can be found in `retro-8b-instruct-4k` described in [Retro README Checkpoints](https://github.com/coree/Megatron-LM/tree/inst_retro/tools/retro#checkpoints) and can be downloaded via NGC. We store the model in the `Megatron-LM/data/models` folder. To download use the following command: 
 ```sh
 wget --content-disposition https://api.ngc.nvidia.com/v2/models/nvidia/retro-8b-instruct-4k/versions/1.0/zip -O retro-8b-instruct-4k_1.0.zip
@@ -175,22 +175,19 @@ After that follow the original instruction as below and use the partially the sa
 >- The launching args will be saved in your `<retro-workdir>/args.json` for the following steps. 
 >- The retrieval chunk database will be saved in your `<retro-workdir>/db/` with your dataset information in `<retro-workdir>/db/indexed_dataset_infos.json`.   
 
-
-
-## ...
-Set
+Most important parameters to set in the `preprocess_data.sh` file:
 ```
 REPO_DIR="/users/[USERNAME]/workspace/Megatron-LM"
 RETRO_WORKDIR="/users/[USERNAME]/workspace/Megatron-LM/data/retro-workdir"
 
 WIK="/users/[USERNAME]/workspace/Megatron-LM/data/enwiki-latest-single-file/bert-uncased/bert-uncased_text_sentence"
 
-BERT_EMB_CKPT="/mnt/data/checkpoints/megatron_bert_345m_v0.1_uncased"
-BERT_EMB_VOCAB="/mnt/data/resources/bert-uncased-vocab.txt"
+BERT_EMB_CKPT="/users/[USERNAME]/workspace/Megatron-LM/data/models/megatron_bert_345m_v0.1_uncased"
+BERT_EMB_VOCAB="/users/[USERNAME]/workspace/Megatron-LM/data/models/megatron_bert_345m_v0.1_uncased/bert-large-uncased-vocab.txt"
 
 GPT_VOCAB="/users/[USERNAME]/workspace/Megatron-LM/data/models/megatron_lm_345m_v0.0/gpt2-vocab.json"
 GPT_MERGE="/users/[USERNAME]/workspace/Megatron-LM/data/models/megatron_lm_345m_v0.0/gpt2-merges.txt"
 
-GPT_TOKENIZER_MODEL="/users/[USERNAME]/workspace/Megatron-LM/data/models/megatron_lm_345m_v0.0"
+GPT_TOKENIZER_MODEL="/users/[USERNAME]/workspace/Megatron-LM/data/models/retro-8b-instruct-4k_1.0/mt_nlg_plus_multilingual_ja_zh_the_stack_frac_015_256k.model"
 
 ```
