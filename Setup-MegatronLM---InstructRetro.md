@@ -144,39 +144,36 @@ wget --content-disposition https://api.ngc.nvidia.com/v2/models/nvidia/retro-8b-
 ```
 After that follow the original instruction as below and use the partially the sample from this [issue](https://github.com/NVIDIA/Megatron-LM/issues/699) to set up the `tools/retro/examples/preprocess_data.sh` script and include all the values from arguments in the script to args.json file. (The arguments have same name only replace the "-" with "_").
 
-Orignial instruction:
-----  
-This *database* (stored as a 2-D array, NOT a relational database) consists of a list of chunks (traditionally length 64) extracted from the original GPT token dataset. This is simply a consecutive, non-overlapping chunking of the token dataset. Chunking only takes place within a document, and therefore the final chunk of each document has length: 1 <= chunk_length <= max_chunk_length.
-
-We discard chunks that would convert to an empty Bert sequence (rare case, happens ~1/100,000 chunks in our case), since we use Bert embeddings for building our index. Thus, the total number of chunks in the database will be slightly less than a naive calculation.
-
-Take the Wikipedia corpus as an example to build the retrieval chunk database:
-
-Prepare the following arguments and update our templates in [tools/retro/examples/preprocess_data.sh](examples/preprocess_data.sh):
-- `--retro-workdir`: The directory in which the preprocessing pipeline saves its datasets and configuration files. 
-  **This argument should remain consistent for a full pass through the pipeline, and for pretraining.**
-- `--data-path`: text corpus path to build retrieval database. In the case of Wikipedia corpus, it could be
-```bash
-WIK="${DATA_HOME}/Wikipedia_shuf_text_document"
-
-DATA_BLEND=" \
-  1 ${WIK} \
-"
-```
-- `--load`: bert path to load bert embedder
-- `--vocab-file` and `--retro-bert-vocab-file`: bert vocab file
-- `--retro-gpt-tokenizer-model`: gpt tokenizer model file
-
-Then launch the script:
-```bash
-bash tools/retro/examples/preprocess_data.sh db-build
-```
-
-After the `db-build` is finished, the output includes:
-- The launching args will be saved in your `<retro-workdir>/args.json` for the following steps. 
-- The retrieval chunk database will be saved in your `<retro-workdir>/db/` with your dataset information in `<retro-workdir>/db/indexed_dataset_infos.json`.  
-
-----  
+- Orignial instruction:
+>This *database* (stored as a 2-D array, NOT a relational database) consists of a list of chunks (traditionally length 64) >extracted from the original GPT token dataset. This is simply a consecutive, non-overlapping chunking of the token dataset. >Chunking only takes place within a document, and therefore the final chunk of each document has length: 1 <= chunk_length <= >max_chunk_length.
+>
+>We discard chunks that would convert to an empty Bert sequence (rare case, happens ~1/100,000 chunks in our case), since we use >Bert embeddings for building our index. Thus, the total number of chunks in the database will be slightly less than a naive >calculation.
+>
+>Take the Wikipedia corpus as an example to build the retrieval chunk database:
+>
+>Prepare the following arguments and update our templates in [tools/retro/examples/preprocess_data.sh](examples/>preprocess_data.sh):
+>- `--retro-workdir`: The directory in which the preprocessing pipeline saves its datasets and configuration files. 
+>  **This argument should remain consistent for a full pass through the pipeline, and for pretraining.**
+>- `--data-path`: text corpus path to build retrieval database. In the case of Wikipedia corpus, it could be
+>```bash
+>WIK="${DATA_HOME}/Wikipedia_shuf_text_document"
+>
+>DATA_BLEND=" \
+>  1 ${WIK} \
+>"
+>```
+>- `--load`: bert path to load bert embedder
+>- `--vocab-file` and `--retro-bert-vocab-file`: bert vocab file
+>- `--retro-gpt-tokenizer-model`: gpt tokenizer model file
+>
+>Then launch the script:
+>```bash
+>bash tools/retro/examples/preprocess_data.sh db-build
+>```
+>
+>After the `db-build` is finished, the output includes:
+>- The launching args will be saved in your `<retro-workdir>/args.json` for the following steps. 
+>- The retrieval chunk database will be saved in your `<retro-workdir>/db/` with your dataset information in `<retro-workdir>/db/indexed_dataset_infos.json`.   
 
 
 
