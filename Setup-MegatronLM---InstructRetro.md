@@ -111,6 +111,16 @@ To merge these files, use the provided script:
    ```
 
 ## Prepare your retrieval text corpus 
+
+Here we need a GPT-Tokenizer which is nowhere described but based on the argument in the example args.json file we can follow that it's the same tokenizer provided in the pretrained models. Therefore download the `retro-8b-instruct-4k` model via NGC in the `Megatron-LM/data/models` folder:
+
+```sh
+wget --content-disposition https://api.ngc.nvidia.com/v2/models/nvidia/retro-8b-instruct-4k/versions/1.0/zip -O retro-8b-instruct-4k_1.0.zip
+```
+
+
+
+
 (This step is also described in [build_db.md](https://github.com/coree/Megatron-LM/blob/inst_retro/tools/retro/build_db.md#step-1-prepare-your-retrieval-text-corpus) and in the [data-preprocessing section in the README.md](https://github.com/coree/Megatron-LM/blob/inst_retro/README.md#data-preprocessing), we need to transform the single wiki `.json` dataset into the mmap format.)
 
 1. We have already created a shell script for running the data preprocessing located at `Megatron-LM/run_wiki_preprocess_data_bert.sh`:
